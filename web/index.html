@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clinic Appointment &amp; Billing System</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Clinic Appointment &amp; Billing</h1>
+      <span class="subtitle">C++17 REST + SQLite</span>
+    </div>
+    <div class="topbar-actions">
+      <a href="/docs" target="_blank" class="btn btn-outline" id="swagger-link">Swagger API Docs</a>
+      <span id="user-badge" class="badge hidden"></span>
+      <button id="logout-btn" class="btn btn-secondary hidden">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="alert-banner" class="alert hidden" role="alert"></div>
+
+    <!-- Auth Section -->
+    <section id="auth-section" class="card-grid">
+      <div class="card">
+        <h2>Sign In</h2>
+        <form id="login-form">
+          <label>Username <input type="text" id="login-username" required placeholder="admin" /></label>
+          <label>Password <input type="password" id="login-password" required placeholder="admin123" /></label>
+          <button type="submit" class="btn btn-primary" id="login-submit">Login</button>
+        </form>
+        <p class="hint">Default admin: <code>admin</code> / <code>admin123</code></p>
+      </div>
+
+      <div class="card">
+        <h2>Register User</h2>
+        <form id="register-form">
+          <label>Username <input type="text" id="reg-username" required /></label>
+          <label>Password <input type="password" id="reg-password" required /></label>
+          <label>Full Name <input type="text" id="reg-fullname" required /></label>
+          <label>Role
+            <select id="reg-role">
+              <option value="receptionist">Receptionist</option>
+              <option value="doctor">Doctor</option>
+              <option value="patient">Patient</option>
+              <option value="admin">Admin</option>
+            </select>
+          </label>
+          <button type="submit" class="btn btn-outline" id="register-submit">Register</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Main Dashboard -->
+    <section id="dashboard-section" class="hidden">
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="patients-tab" id="nav-patients">Patients</button>
+        <button class="tab" data-tab="doctors-tab" id="nav-doctors">Doctors &amp; Schedules</button>
+        <button class="tab" data-tab="appointments-tab" id="nav-appointments">Appointments</button>
+        <button class="tab" data-tab="billing-tab" id="nav-billing">Billing &amp; Payments</button>
+        <button class="tab" data-tab="notifications-tab" id="nav-notifications">Notifications</button>
+        <button class="tab" data-tab="reports-tab" id="nav-reports">Reports</button>
+      </nav>
+
+      <!-- Patients Tab -->
+      <div id="patients-tab" class="tab-panel active">
+        <div class="card">
+          <h3>Add Patient</h3>
+          <form id="patient-form" class="form-row">
+            <input type="text" id="pat-name" placeholder="Full Name" required />
+            <input type="text" id="pat-phone" placeholder="Phone" required />
+            <input type="email" id="pat-email" placeholder="Email" required />
+            <input type="text" id="pat-dob" placeholder="DOB (YYYY-MM-DD)" required />
+            <input type="text" id="pat-insurance" placeholder="Insurance ID (optional)" />
+            <button type="submit" class="btn btn-primary" id="pat-submit">Add Patient</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Patients Directory</h3>
+          <table>
+            <thead><tr><th>ID</th><th>Name</th><th>Phone</th><th>Email</th><th>DOB</th><th>Insurance</th></tr></thead>
+            <tbody id="patients-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Doctors Tab -->
+      <div id="doctors-tab" class="tab-panel">
+        <div class="card-grid">
+          <div class="card">
+            <h3>Add Doctor</h3>
+            <form id="doctor-form">
+              <label>Name <input type="text" id="doc-name" required /></label>
+              <label>Specialty <input type="text" id="doc-specialty" required /></label>
+              <label>Consultation Fee <input type="number" step="0.01" id="doc-fee" required /></label>
+              <label>Phone <input type="text" id="doc-phone" required /></label>
+              <label>Email <input type="email" id="doc-email" required /></label>
+              <button type="submit" class="btn btn-primary" id="doc-submit">Add Doctor</button>
+            </form>
+          </div>
+          <div class="card">
+            <h3>Add Doctor Schedule</h3>
+            <form id="schedule-form">
+              <label>Doctor ID <input type="number" id="sched-doc-id" required /></label>
+              <label>Day of Week (0=Sun..6=Sat) <input type="number" min="0" max="6" id="sched-dow" value="4" required /></label>
+              <label>Start Time <input type="text" id="sched-start" value="09:00" required /></label>
+              <label>End Time <input type="text" id="sched-end" value="17:00" required /></label>
+              <button type="submit" class="btn btn-primary" id="sched-submit">Add Schedule</button>
+            </form>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Doctors</h3>
+          <table>
+            <thead><tr><th>ID</th><th>Name</th><th>Specialty</th><th>Fee</th><th>Phone</th><th>Email</th></tr></thead>
+            <tbody id="doctors-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Appointments Tab -->
+      <div id="appointments-tab" class="tab-panel">
+        <div class="card">
+          <h3>Book Appointment</h3>
+          <form id="appointment-form" class="form-row">
+            <input type="number" id="appt-patient-id" placeholder="Patient ID" required />
+            <input type="number" id="appt-doctor-id" placeholder="Doctor ID" required />
+            <input type="text" id="appt-date" placeholder="YYYY-MM-DD" value="2026-12-10" required />
+            <input type="text" id="appt-start" placeholder="HH:MM" value="10:00" required />
+            <input type="text" id="appt-end" placeholder="HH:MM" value="10:30" required />
+            <input type="text" id="appt-notes" placeholder="Notes" />
+            <button type="submit" class="btn btn-primary" id="appt-submit">Book</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Appointments</h3>
+          <table>
+            <thead><tr><th>ID</th><th>Patient</th><th>Doctor</th><th>Date</th><th>Time</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="appointments-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Billing Tab -->
+      <div id="billing-tab" class="tab-panel">
+        <div class="card">
+          <h3>Generate Invoice</h3>
+          <form id="invoice-form" class="form-row">
+            <input type="number" id="inv-appt-id" placeholder="Appointment ID" required />
+            <select id="inv-discount">
+              <option value="none">None (0%)</option>
+              <option value="senior">Senior (20%)</option>
+              <option value="insurance">Insurance (30%)</option>
+              <option value="loyalty">Loyalty (15%)</option>
+            </select>
+            <input type="number" step="0.01" id="inv-extra" placeholder="Extra Charges" value="0" />
+            <button type="submit" class="btn btn-primary" id="inv-submit">Generate Invoice</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Invoices</h3>
+          <table>
+            <thead><tr><th>ID</th><th>Appt</th><th>Subtotal</th><th>Discount</th><th>Total</th><th>Strategy</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="invoices-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Notifications Tab -->
+      <div id="notifications-tab" class="tab-panel">
+        <div class="card">
+          <h3>Send Notification</h3>
+          <form id="notification-form" class="form-row">
+            <select id="notif-channel">
+              <option value="email">Email</option>
+              <option value="sms">SMS</option>
+              <option value="console">Console</option>
+            </select>
+            <input type="text" id="notif-recipient" placeholder="Recipient" required />
+            <input type="text" id="notif-subject" placeholder="Subject" required />
+            <input type="text" id="notif-message" placeholder="Message" required />
+            <button type="submit" class="btn btn-primary" id="notif-submit">Send</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Notification Logs</h3>
+          <table>
+            <thead><tr><th>ID</th><th>Channel</th><th>Recipient</th><th>Subject</th><th>Status</th><th>Sent At</th></tr></thead>
+            <tbody id="notifications-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Reports Tab -->
+      <div id="reports-tab" class="tab-panel">
+        <div class="stats-grid" id="reports-summary">
+          <div class="stat-card"><span class="stat-label">Patients</span><strong id="rep-patients">0</strong></div>
+          <div class="stat-card"><span class="stat-label">Doctors</span><strong id="rep-doctors">0</strong></div>
+          <div class="stat-card"><span class="stat-label">Appointments</span><strong id="rep-appts">0</strong></div>
+          <div class="stat-card"><span class="stat-label">Total Billed</span><strong id="rep-billed">0</strong></div>
+          <div class="stat-card"><span class="stat-label">Collected</span><strong id="rep-collected">0</strong></div>
+          <div class="stat-card"><span class="stat-label">Discounts</span><strong id="rep-discounts">0</strong></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

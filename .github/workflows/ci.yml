@@ -41,6 +41,8 @@ jobs:
           path: reports/
 
       - name: Run Selenium E2E tests (headless Chrome)
+        env:
+          CLINIC_SERVER_BIN: build-coverage/clinic_server
         run: |
           if ls tests/e2e/test_*.py 1>/dev/null 2>&1; then
             pytest tests/e2e -v
