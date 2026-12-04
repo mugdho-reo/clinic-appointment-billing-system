@@ -1,0 +1,64 @@
+name: Clinic CI
+
+on:
+  push:
+    branches: [main, "feature/**"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-test-coverage:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install build, coverage, and E2E dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake g++ lcov clang-format python3-pip
+          python3 -m pip install --upgrade pip
+          python3 -m pip install -r tests/e2e/requirements.txt
+
+      - name: Check clang-format
+        run: |
+          FILES=$(find include src tests -type f \( -name "*.hpp" -o -name "*.cpp" \) 2>/dev/null || true)
+          if [ -n "$FILES" ]; then
+            clang-format --dry-run --Werror $FILES
+          fi
+
+      - name: Configure CMake (with coverage)
+        run: |
+          cmake -B build -DCMAKE_BUILD_TYPE=Debug -DENABLE_COVERAGE=ON -DBUILD_SERVER=ON
+
+      - name: Build project
+        run: |
+          cmake --build build -j$(nproc)
+
+      - name: Run unit and integration tests
+        run: |
+          ctest --test-dir build --output-on-failure
+
+      - name: Generate lcov coverage and enforce >= 80% threshold
+        run: |
+          lcov --capture --directory build --output-file build/coverage_raw.info --ignore-errors mismatch,inconsistent
+          lcov --remove build/coverage_raw.info '/usr/*' '*/_deps/*' '*/tests/*' --output-file build/coverage.info --ignore-errors unused,inconsistent
+          lcov --list build/coverage.info
+          genhtml build/coverage.info --output-directory build/coverage_html
+          COVERAGE=$(lcov --summary build/coverage.info 2>&1 | awk '/lines\.\.\.\.\.\.:/ {gsub(/%/,"",$2); print $2}')
+          echo "Line coverage: ${COVERAGE}%"
+          python3 -c "import sys; cov = float('${COVERAGE}'); sys.exit(0 if cov >= 80.0 else 1)"
+
+      - name: Upload coverage artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: lcov-coverage-report
+          path: build/coverage_html
+
+      - name: Run Selenium E2E tests (headless Chrome)
+        run: |
+          if ls tests/e2e/test_*.py 1>/dev/null 2>&1; then
+            pytest tests/e2e -v
+          else
+            echo "No E2E tests present yet (scheduled for Sprint 4)."
+          fi
