@@ -51,15 +51,12 @@ ctest --test-dir build --output-on-failure
 clang-format --dry-run --Werror include/**/*.hpp src/**/*.cpp tests/**/*.cpp
 ```
 
-### Coverage (Linux / CI)
+### Coverage & Full Test Report Script
+Run the automated coverage build (`build-coverage` preset with `-O0 --coverage`), tests, and `gcovr` >= 80% gate:
 ```bash
-cmake -B build -DCMAKE_BUILD_TYPE=Debug -DENABLE_COVERAGE=ON
-cmake --build build -j
-ctest --test-dir build --output-on-failure
-lcov --capture --directory build --output-file build/coverage_raw.info
-lcov --remove build/coverage_raw.info '/usr/*' '*/_deps/*' '*/tests/*' --output-file build/coverage.info
-lcov --summary build/coverage.info
+bash scripts/run_tests.sh
 ```
+Outputs are written to `reports/test_output.txt`, `reports/coverage_summary.txt`, and `reports/coverage/index.html`.
 
 ## API Documentation
 

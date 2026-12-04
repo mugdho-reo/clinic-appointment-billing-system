@@ -18,6 +18,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y cmake g++ lcov clang-format python3-pip
           python3 -m pip install --upgrade pip
+          python3 -m pip install gcovr
           python3 -m pip install -r tests/e2e/requirements.txt
 
       - name: Check clang-format
@@ -27,33 +28,17 @@ jobs:
             clang-format --dry-run --Werror $FILES
           fi
 
-      - name: Configure CMake (with coverage)
+      - name: Build, test, and enforce >= 80% coverage via scripts/run_tests.sh
         run: |
-          cmake -B build -DCMAKE_BUILD_TYPE=Debug -DENABLE_COVERAGE=ON -DBUILD_SERVER=ON
+          chmod +x scripts/run_tests.sh
+          ./scripts/run_tests.sh
 
-      - name: Build project
-        run: |
-          cmake --build build -j$(nproc)
-
-      - name: Run unit and integration tests
-        run: |
-          ctest --test-dir build --output-on-failure
-
-      - name: Generate lcov coverage and enforce >= 80% threshold
-        run: |
-          lcov --capture --directory build --output-file build/coverage_raw.info --ignore-errors mismatch,inconsistent
-          lcov --remove build/coverage_raw.info '/usr/*' '*/_deps/*' '*/tests/*' --output-file build/coverage.info --ignore-errors unused,inconsistent
-          lcov --list build/coverage.info
-          genhtml build/coverage.info --output-directory build/coverage_html
-          COVERAGE=$(lcov --summary build/coverage.info 2>&1 | awk '/lines\.\.\.\.\.\.:/ {gsub(/%/,"",$2); print $2}')
-          echo "Line coverage: ${COVERAGE}%"
-          python3 -c "import sys; cov = float('${COVERAGE}'); sys.exit(0 if cov >= 80.0 else 1)"
-
-      - name: Upload coverage artifact
+      - name: Upload test and coverage reports artifact
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: lcov-coverage-report
-          path: build/coverage_html
+          name: reports
+          path: reports/
 
       - name: Run Selenium E2E tests (headless Chrome)
         run: |
