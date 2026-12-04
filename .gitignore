@@ -1,0 +1,32 @@
+# Build directories
+build/
+cmake-build-*/
+out/
+
+# Coverage & test outputs
+coverage/
+*.gcda
+*.gcno
+*.gcov
+*.info
+.pytest_cache/
+__pycache__/
+*.pyc
+Testing/
+
+# Runtime database & logs
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+logs/
+*.log
+
+# IDE / OS
+.vscode/
+.idea/
+.vs/
+*.suo
+*.user
+Thumbs.db
+.DS_Store
