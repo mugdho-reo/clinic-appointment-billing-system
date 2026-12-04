@@ -5,8 +5,7 @@ cmake-build-*/
 out/
 
 # Coverage & test outputs
-coverage/
-/reports/
+/coverage/
 *.gcda
 *.gcno
 *.gcov

@@ -1,0 +1,38 @@
+------------------------------------------------------------------------------
+                           GCC Code Coverage Report
+Directory: .
+------------------------------------------------------------------------------
+File                                         Lines     Exec  Cover   Missing
+------------------------------------------------------------------------------
+src/api/RestServer.cpp                         524      450    85%   32,35,46,77,96,185-187,189-190,212-213,218-222,224,275-276,315,344,350-351,370,377-378,384,397,409,415-416,435,442-443,448-449,451-453,455,461,473,485-486,493,496-497,506,520,554,563-564,570,580-581,587,593-594,601,614,622-623,642,654-655,661,674,686,694-695,702,711,720
+src/appointments/AppointmentService.cpp        102       90    88%   27,63,66,86,89,97,110,113,120,133,136,140
+src/appointments/SqliteAppointmentRepository.cpp
+                                                74       70    94%   26,73,115-116
+src/auth/AuthService.cpp                       143      137    95%   181,192,199,203-204,219
+src/auth/SqliteUserRepository.cpp               52       50    96%   24,63
+src/billing/BillingService.cpp                  60       54    90%   25,29,33,37,62,65
+src/billing/DiscountStrategy.cpp                27       24    88%   22-24
+src/billing/PaymentGatewayAdapter.cpp           22       20    90%   21,35
+src/billing/SqliteBillingRepository.cpp         78       72    92%   27,39,99-100,103-104
+src/core/Config.cpp                             32       29    90%   33-35
+src/core/Database.cpp                           63       53    84%   15,37,45-48,50-51,79,94
+src/core/Logger.cpp                             48       38    79%   8-9,17,31-34,44-46
+src/core/SystemClock.cpp                        26       24    92%   46,50
+src/doctors/DoctorService.cpp                   68       58    85%   16,22,32,58,63,66,68-69,74,80
+src/doctors/SqliteDoctorRepository.cpp          80       77    96%   24,35,83
+src/facade/ClinicFacade.cpp                     87       85    97%   79-80
+src/notifications/AppointmentEvents.cpp         23       21    91%   9,37
+src/notifications/AuditLogger.cpp               14       11    78%   21-23
+src/notifications/NotificationFactory.cpp
+                                                23       21    91%   13,23
+src/notifications/NotificationService.cpp
+                                                35       33    94%   33,36
+src/notifications/SqliteNotificationRepository.cpp
+                                                53       51    96%   25,69
+src/patients/PatientService.cpp                 57       53    93%   18,73,85,89
+src/patients/SqlitePatientRepository.cpp
+                                                55       53    96%   26,71
+src/reports/ReportService.cpp                   49       45    91%   10,13,33,52
+------------------------------------------------------------------------------
+TOTAL                                         1795     1619    90%
+------------------------------------------------------------------------------
