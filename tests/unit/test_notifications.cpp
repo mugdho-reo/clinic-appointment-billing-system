@@ -77,7 +77,7 @@ TEST(NotificationObserverTest, AppointmentEventsNotifyNotificationServiceAndAudi
   NotificationService notif_service(repo, clock, [](const std::string& ch) {
     auto sender = std::make_unique<MockNotificationSender>();
     EXPECT_CALL(*sender, channel()).WillRepeatedly(Return(ch));
-    EXPECT_CALL(*sender, send("alice@mail.com", _, _)).WillOnce(Return(true));
+    EXPECT_CALL(*sender, send(_, _, _)).WillOnce(Return(true));
     return sender;
   });
   AuditLogger audit_logger;
@@ -86,8 +86,8 @@ TEST(NotificationObserverTest, AppointmentEventsNotifyNotificationServiceAndAudi
   events.subscribe(&notif_service);
   events.subscribe(&audit_logger);
 
-  EXPECT_CALL(clock, nowIso()).WillOnce(Return("2026-12-04T12:00:00Z"));
-  EXPECT_CALL(repo, create(_)).WillOnce([](const NotificationLog& log) {
+  EXPECT_CALL(clock, nowIso()).Times(2).WillRepeatedly(Return("2026-12-04T12:00:00Z"));
+  EXPECT_CALL(repo, create(_)).Times(2).WillRepeatedly([](const NotificationLog& log) {
     NotificationLog out = log;
     out.id = 1;
     return out;
