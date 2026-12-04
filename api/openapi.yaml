@@ -1,0 +1,1129 @@
+openapi: 3.0.3
+info:
+  title: Clinic Appointment & Billing System API
+  version: 1.0.0
+  description: >
+    REST API for managing clinic authentication, patients, doctors and schedules,
+    appointments with conflict detection, billing with discount strategies and payments,
+    notifications, and clinic reports.
+servers:
+  - url: http://localhost:8080
+    description: Local development server
+
+tags:
+  - name: System
+  - name: Auth
+  - name: Patients
+  - name: Doctors
+  - name: Appointments
+  - name: Billing
+  - name: Notifications
+  - name: Reports
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: Token
+  schemas:
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+        code:
+          type: string
+
+    RegisterRequest:
+      type: object
+      required: [username, password, role, fullName]
+      properties:
+        username:
+          type: string
+          minLength: 3
+        password:
+          type: string
+          minLength: 6
+        role:
+          type: string
+          enum: [admin, receptionist, doctor, patient]
+        fullName:
+          type: string
+
+    LoginRequest:
+      type: object
+      required: [username, password]
+      properties:
+        username:
+          type: string
+        password:
+          type: string
+
+    UserResponse:
+      type: object
+      required: [id, username, role, fullName, active]
+      properties:
+        id:
+          type: integer
+        username:
+          type: string
+        role:
+          type: string
+          enum: [admin, receptionist, doctor, patient]
+        fullName:
+          type: string
+        active:
+          type: boolean
+
+    LoginResponse:
+      type: object
+      required: [token, user]
+      properties:
+        token:
+          type: string
+        user:
+          $ref: '#/components/schemas/UserResponse'
+
+    PatientInput:
+      type: object
+      required: [name, phone, email, dateOfBirth]
+      properties:
+        name:
+          type: string
+        phone:
+          type: string
+        email:
+          type: string
+        dateOfBirth:
+          type: string
+          example: "1985-04-12"
+        insuranceId:
+          type: string
+          default: ""
+        visitCount:
+          type: integer
+          default: 0
+
+    Patient:
+      allOf:
+        - $ref: '#/components/schemas/PatientInput'
+        - type: object
+          required: [id, createdAt]
+          properties:
+            id:
+              type: integer
+            createdAt:
+              type: string
+
+    DoctorInput:
+      type: object
+      required: [name, specialty, consultationFee, phone, email]
+      properties:
+        name:
+          type: string
+        specialty:
+          type: string
+        consultationFee:
+          type: number
+          format: double
+        phone:
+          type: string
+        email:
+          type: string
+
+    Doctor:
+      allOf:
+        - $ref: '#/components/schemas/DoctorInput'
+        - type: object
+          required: [id]
+          properties:
+            id:
+              type: integer
+
+    DoctorScheduleInput:
+      type: object
+      required: [dayOfWeek, startTime, endTime]
+      properties:
+        dayOfWeek:
+          type: integer
+          minimum: 0
+          maximum: 6
+          description: "0=Sunday .. 6=Saturday"
+        startTime:
+          type: string
+          example: "09:00"
+        endTime:
+          type: string
+          example: "17:00"
+        slotMinutes:
+          type: integer
+          default: 30
+
+    DoctorSchedule:
+      allOf:
+        - $ref: '#/components/schemas/DoctorScheduleInput'
+        - type: object
+          required: [id, doctorId]
+          properties:
+            id:
+              type: integer
+            doctorId:
+              type: integer
+
+    AppointmentInput:
+      type: object
+      required: [patientId, doctorId, date, startTime, endTime]
+      properties:
+        patientId:
+          type: integer
+        doctorId:
+          type: integer
+        date:
+          type: string
+          example: "2026-12-10"
+        startTime:
+          type: string
+          example: "10:00"
+        endTime:
+          type: string
+          example: "10:30"
+        notes:
+          type: string
+          default: ""
+
+    AppointmentRescheduleInput:
+      type: object
+      required: [date, startTime, endTime]
+      properties:
+        date:
+          type: string
+        startTime:
+          type: string
+        endTime:
+          type: string
+
+    AppointmentCancelInput:
+      type: object
+      properties:
+        reason:
+          type: string
+          default: ""
+
+    Appointment:
+      type: object
+      required: [id, patientId, doctorId, date, startTime, endTime, status, notes]
+      properties:
+        id:
+          type: integer
+        patientId:
+          type: integer
+        doctorId:
+          type: integer
+        date:
+          type: string
+        startTime:
+          type: string
+        endTime:
+          type: string
+        status:
+          type: string
+          enum: [scheduled, completed, cancelled]
+        notes:
+          type: string
+
+    InvoiceInput:
+      type: object
+      required: [appointmentId]
+      properties:
+        appointmentId:
+          type: integer
+        discountType:
+          type: string
+          enum: [none, senior, insurance, loyalty]
+          default: none
+        extraCharges:
+          type: number
+          format: double
+          default: 0.0
+
+    Invoice:
+      type: object
+      required:
+        - id
+        - appointmentId
+        - patientId
+        - subtotal
+        - discountAmount
+        - totalAmount
+        - discountType
+        - status
+        - createdAt
+      properties:
+        id:
+          type: integer
+        appointmentId:
+          type: integer
+        patientId:
+          type: integer
+        subtotal:
+          type: number
+          format: double
+        discountAmount:
+          type: number
+          format: double
+        totalAmount:
+          type: number
+          format: double
+        discountType:
+          type: string
+        status:
+          type: string
+          enum: [unpaid, paid, refunded]
+        createdAt:
+          type: string
+
+    PaymentInput:
+      type: object
+      required: [method]
+      properties:
+        method:
+          type: string
+          enum: [card, cash, online]
+        cardToken:
+          type: string
+          default: "tok_demo"
+
+    Payment:
+      type: object
+      required: [id, invoiceId, amount, method, transactionRef, status, paidAt]
+      properties:
+        id:
+          type: integer
+        invoiceId:
+          type: integer
+        amount:
+          type: number
+          format: double
+        method:
+          type: string
+        transactionRef:
+          type: string
+        status:
+          type: string
+          enum: [succeeded, failed]
+        paidAt:
+          type: string
+
+    NotificationInput:
+      type: object
+      required: [channel, recipient, subject, message]
+      properties:
+        channel:
+          type: string
+          enum: [email, sms, console]
+        recipient:
+          type: string
+        subject:
+          type: string
+        message:
+          type: string
+
+    NotificationLog:
+      type: object
+      required: [id, channel, recipient, subject, message, status, sentAt]
+      properties:
+        id:
+          type: integer
+        channel:
+          type: string
+        recipient:
+          type: string
+        subject:
+          type: string
+        message:
+          type: string
+        status:
+          type: string
+        sentAt:
+          type: string
+
+    RevenueReport:
+      type: object
+      required: [totalBilled, totalCollected, totalDiscounts, paidInvoices, unpaidInvoices]
+      properties:
+        totalBilled:
+          type: number
+          format: double
+        totalCollected:
+          type: number
+          format: double
+        totalDiscounts:
+          type: number
+          format: double
+        paidInvoices:
+          type: integer
+        unpaidInvoices:
+          type: integer
+
+    AppointmentReport:
+      type: object
+      required: [total, scheduled, completed, cancelled]
+      properties:
+        total:
+          type: integer
+        scheduled:
+          type: integer
+        completed:
+          type: integer
+        cancelled:
+          type: integer
+
+    ClinicSummaryReport:
+      type: object
+      required: [patientCount, doctorCount, appointments, revenue]
+      properties:
+        patientCount:
+          type: integer
+        doctorCount:
+          type: integer
+        appointments:
+          $ref: '#/components/schemas/AppointmentReport'
+        revenue:
+          $ref: '#/components/schemas/RevenueReport'
+
+paths:
+  /api/health:
+    get:
+      tags: [System]
+      summary: Health check
+      responses:
+        "200":
+          description: Server is healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  version:
+                    type: string
+
+  /api/auth/register:
+    post:
+      tags: [Auth]
+      summary: Register a new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+      responses:
+        "201":
+          description: User registered
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+        "400":
+          description: Validation error
+        "409":
+          description: Username already exists
+
+  /api/auth/login:
+    post:
+      tags: [Auth]
+      summary: Authenticate user and return token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        "200":
+          description: Authenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResponse'
+        "401":
+          description: Invalid credentials
+
+  /api/auth/me:
+    get:
+      tags: [Auth]
+      summary: Get current authenticated user
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Current user
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+        "401":
+          description: Unauthorized
+
+  /api/users:
+    get:
+      tags: [Auth]
+      summary: List all users (admin)
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: List of users
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/UserResponse'
+        "401":
+          description: Unauthorized
+        "403":
+          description: Forbidden
+
+  /api/patients:
+    get:
+      tags: [Patients]
+      summary: List or search patients
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: query
+          name: q
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of patients
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Patient'
+    post:
+      tags: [Patients]
+      summary: Create a patient
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatientInput'
+      responses:
+        "201":
+          description: Patient created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Patient'
+        "400":
+          description: Invalid patient data
+
+  /api/patients/{id}:
+    get:
+      tags: [Patients]
+      summary: Get patient by ID
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Patient found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Patient'
+        "404":
+          description: Patient not found
+    put:
+      tags: [Patients]
+      summary: Update patient
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatientInput'
+      responses:
+        "200":
+          description: Patient updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Patient'
+        "404":
+          description: Patient not found
+    delete:
+      tags: [Patients]
+      summary: Delete patient
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Patient deleted
+        "404":
+          description: Patient not found
+
+  /api/doctors:
+    get:
+      tags: [Doctors]
+      summary: List doctors
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: query
+          name: specialty
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of doctors
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Doctor'
+    post:
+      tags: [Doctors]
+      summary: Create a doctor
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DoctorInput'
+      responses:
+        "201":
+          description: Doctor created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Doctor'
+
+  /api/doctors/{id}:
+    get:
+      tags: [Doctors]
+      summary: Get doctor by ID
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Doctor found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Doctor'
+        "404":
+          description: Doctor not found
+    put:
+      tags: [Doctors]
+      summary: Update doctor
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DoctorInput'
+      responses:
+        "200":
+          description: Doctor updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Doctor'
+        "404":
+          description: Doctor not found
+    delete:
+      tags: [Doctors]
+      summary: Delete doctor
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Doctor deleted
+
+  /api/doctors/{id}/schedules:
+    get:
+      tags: [Doctors]
+      summary: List doctor weekly schedules
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Schedules
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DoctorSchedule'
+    post:
+      tags: [Doctors]
+      summary: Add a weekly schedule window for a doctor
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DoctorScheduleInput'
+      responses:
+        "201":
+          description: Schedule created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DoctorSchedule'
+
+  /api/doctors/{id}/schedules/{scheduleId}:
+    delete:
+      tags: [Doctors]
+      summary: Remove a doctor schedule window
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+        - in: path
+          name: scheduleId
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /api/appointments:
+    get:
+      tags: [Appointments]
+      summary: List appointments with optional filters
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: query
+          name: patientId
+          schema:
+            type: integer
+        - in: query
+          name: doctorId
+          schema:
+            type: integer
+        - in: query
+          name: date
+          schema:
+            type: string
+        - in: query
+          name: status
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of appointments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Appointment'
+    post:
+      tags: [Appointments]
+      summary: Book a new appointment (checks schedule and conflicts)
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AppointmentInput'
+      responses:
+        "201":
+          description: Appointment booked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Appointment'
+        "400":
+          description: Invalid appointment parameters
+        "409":
+          description: Schedule or time-slot conflict
+
+  /api/appointments/{id}:
+    get:
+      tags: [Appointments]
+      summary: Get appointment by ID
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Appointment found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Appointment'
+        "404":
+          description: Not found
+
+  /api/appointments/{id}/reschedule:
+    patch:
+      tags: [Appointments]
+      summary: Reschedule an appointment
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AppointmentRescheduleInput'
+      responses:
+        "200":
+          description: Appointment rescheduled
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Appointment'
+        "409":
+          description: Time-slot conflict
+
+  /api/appointments/{id}/cancel:
+    patch:
+      tags: [Appointments]
+      summary: Cancel an appointment
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AppointmentCancelInput'
+      responses:
+        "200":
+          description: Appointment cancelled
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Appointment'
+
+  /api/appointments/{id}/complete:
+    patch:
+      tags: [Appointments]
+      summary: Mark an appointment as completed
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Appointment completed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Appointment'
+
+  /api/invoices:
+    get:
+      tags: [Billing]
+      summary: List invoices
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: query
+          name: patientId
+          schema:
+            type: integer
+        - in: query
+          name: status
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of invoices
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Invoice'
+    post:
+      tags: [Billing]
+      summary: Generate an invoice for an appointment using a DiscountStrategy
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InvoiceInput'
+      responses:
+        "201":
+          description: Invoice generated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Invoice'
+
+  /api/invoices/{id}:
+    get:
+      tags: [Billing]
+      summary: Get invoice by ID
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Invoice found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Invoice'
+        "404":
+          description: Not found
+
+  /api/invoices/{id}/pay:
+    post:
+      tags: [Billing]
+      summary: Pay an invoice through IPaymentGateway
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PaymentInput'
+      responses:
+        "200":
+          description: Payment processed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment'
+        "402":
+          description: Payment declined
+
+  /api/invoices/{id}/payments:
+    get:
+      tags: [Billing]
+      summary: List payments for an invoice
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Payments list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Payment'
+
+  /api/notifications:
+    get:
+      tags: [Notifications]
+      summary: List sent notification logs
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: query
+          name: recipient
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Notification logs
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/NotificationLog'
+
+  /api/notifications/send:
+    post:
+      tags: [Notifications]
+      summary: Send a notification using NotificationFactory
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NotificationInput'
+      responses:
+        "201":
+          description: Notification sent
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationLog'
+
+  /api/reports/revenue:
+    get:
+      tags: [Reports]
+      summary: Revenue report
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: query
+          name: from
+          schema:
+            type: string
+        - in: query
+          name: to
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Revenue report
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RevenueReport'
+
+  /api/reports/appointments:
+    get:
+      tags: [Reports]
+      summary: Appointment statistics report
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: query
+          name: from
+          schema:
+            type: string
+        - in: query
+          name: to
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Appointment report
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AppointmentReport'
+
+  /api/reports/summary:
+    get:
+      tags: [Reports]
+      summary: Overall clinic summary report
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Clinic summary
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClinicSummaryReport'
