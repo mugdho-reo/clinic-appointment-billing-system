@@ -6,7 +6,6 @@ out/
 
 # Coverage & test outputs
 coverage/
-/reports/
 *.gcda
 *.gcno
 *.gcov

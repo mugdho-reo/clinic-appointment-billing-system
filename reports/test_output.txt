@@ -1,0 +1,9 @@
+Test project E:/RUET/3-2/CSE-3206-SWE-Sessional/Lab-6/build-coverage
+    Start 1: clinic_unit_tests
+1/2 Test #1: clinic_unit_tests ................   Passed    0.02 sec
+    Start 2: clinic_integration_tests
+2/2 Test #2: clinic_integration_tests .........   Passed    0.24 sec
+
+100% tests passed out of 2
+
+Total Test time (real) =   0.27 sec
