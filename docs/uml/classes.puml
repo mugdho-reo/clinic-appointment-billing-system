@@ -1,0 +1,381 @@
+@startuml ClinicAppointmentBillingSystem
+title Clinic Appointment & Billing System - Class Diagram
+
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+package "Core & Infrastructure" {
+  class Config <<Singleton>> {
+    - Config()
+    + {static} instance() : Config&
+    + set(key : string, value : string) : void
+    + get(key : string, defaultVal : string) : string
+    + getInt(key : string, defaultVal : int) : int
+    + reset() : void
+  }
+
+  class Logger <<Singleton>> {
+    - Logger()
+    + {static} instance() : Logger&
+    + setLevel(level : LogLevel) : void
+    + log(level : LogLevel, msg : string) : void
+    + info(msg : string) : void
+    + warn(msg : string) : void
+    + error(msg : string) : void
+    + entries() : vector<string>
+    + clear() : void
+  }
+
+  interface IClock {
+    + nowIso() : string
+    + todayDate() : string
+    + dayOfWeek(date : string) : int
+  }
+
+  class SystemClock {
+    + nowIso() : string
+    + todayDate() : string
+    + dayOfWeek(date : string) : int
+  }
+  IClock <|.. SystemClock
+
+  class Database {
+    + Database(path : string)
+    + execute(sql : string) : void
+    + handle() : sqlite3*
+    + lastInsertRowId() : int64_t
+  }
+
+  interface "IRepository<T>" as IRepository {
+    + create(entity : T) : T
+    + findById(id : int) : optional<T>
+    + findAll() : vector<T>
+    + update(entity : T) : bool
+    + remove(id : int) : bool
+  }
+}
+
+package "Auth & Users" {
+  class User {
+    + id : int
+    + username : string
+    + passwordHash : string
+    + role : string
+    + fullName : string
+    + active : bool
+  }
+
+  interface IUserRepository {
+    + findByUsername(username : string) : optional<User>
+  }
+  IRepository <|-- IUserRepository
+
+  class SqliteUserRepository
+  IUserRepository <|.. SqliteUserRepository
+  SqliteUserRepository --> Database
+
+  class AuthService {
+    + registerUser(username, password, role, fullName) : User
+    + login(username, password) : AuthSession
+    + verifyToken(token) : optional<User>
+    + listUsers() : vector<User>
+  }
+  AuthService --> IUserRepository
+  AuthService --> IClock
+}
+
+package "Patients" {
+  class Patient {
+    + id : int
+    + name : string
+    + phone : string
+    + email : string
+    + dateOfBirth : string
+    + insuranceId : string
+    + visitCount : int
+    + createdAt : string
+  }
+
+  interface IPatientRepository {
+    + searchByNameOrPhone(query : string) : vector<Patient>
+  }
+  IRepository <|-- IPatientRepository
+
+  class SqlitePatientRepository
+  IPatientRepository <|.. SqlitePatientRepository
+  SqlitePatientRepository --> Database
+
+  class PatientService {
+    + createPatient(input : Patient) : Patient
+    + getPatient(id : int) : optional<Patient>
+    + listPatients(query : string) : vector<Patient>
+    + updatePatient(id : int, input : Patient) : Patient
+    + deletePatient(id : int) : bool
+  }
+  PatientService --> IPatientRepository
+  PatientService --> IClock
+}
+
+package "Doctors & Schedules" {
+  class Doctor {
+    + id : int
+    + name : string
+    + specialty : string
+    + consultationFee : double
+    + phone : string
+    + email : string
+  }
+
+  class DoctorSchedule {
+    + id : int
+    + doctorId : int
+    + dayOfWeek : int
+    + startTime : string
+    + endTime : string
+    + slotMinutes : int
+  }
+
+  interface IDoctorRepository {
+    + findBySpecialty(specialty : string) : vector<Doctor>
+    + addSchedule(schedule : DoctorSchedule) : DoctorSchedule
+    + getSchedules(doctorId : int) : vector<DoctorSchedule>
+    + removeSchedule(doctorId : int, scheduleId : int) : bool
+  }
+  IRepository <|-- IDoctorRepository
+
+  class SqliteDoctorRepository
+  IDoctorRepository <|.. SqliteDoctorRepository
+  SqliteDoctorRepository --> Database
+
+  class DoctorService {
+    + createDoctor(input : Doctor) : Doctor
+    + getDoctor(id : int) : optional<Doctor>
+    + listDoctors(specialty : string) : vector<Doctor>
+    + updateDoctor(id : int, input : Doctor) : Doctor
+    + deleteDoctor(id : int) : bool
+    + addSchedule(doctorId : int, schedule : DoctorSchedule) : DoctorSchedule
+    + getSchedules(doctorId : int) : vector<DoctorSchedule>
+    + removeSchedule(doctorId : int, scheduleId : int) : bool
+  }
+  DoctorService --> IDoctorRepository
+}
+
+package "Notifications & Observer" {
+  interface INotificationSender {
+    + channel() : string
+    + send(recipient : string, subject : string, message : string) : bool
+  }
+
+  class EmailNotificationSender
+  class SmsNotificationSender
+  class ConsoleNotificationSender
+  INotificationSender <|.. EmailNotificationSender
+  INotificationSender <|.. SmsNotificationSender
+  INotificationSender <|.. ConsoleNotificationSender
+
+  class NotificationFactory <<Factory Method>> {
+    + {static} create(channel : string) : unique_ptr<INotificationSender>
+  }
+  NotificationFactory ..> INotificationSender : creates
+
+  class NotificationLog {
+    + id : int
+    + channel : string
+    + recipient : string
+    + subject : string
+    + message : string
+    + status : string
+    + sentAt : string
+  }
+
+  interface INotificationRepository {
+    + findByRecipient(recipient : string) : vector<NotificationLog>
+  }
+  IRepository <|-- INotificationRepository
+
+  class AppointmentEvent {
+    + type : EventType
+    + appointmentId : int
+    + patientId : int
+    + doctorId : int
+    + date : string
+    + startTime : string
+    + details : string
+  }
+
+  interface IAppointmentObserver <<Observer>> {
+    + onAppointmentEvent(event : AppointmentEvent) : void
+  }
+
+  class AppointmentEvents <<Subject>> {
+    + subscribe(observer : IAppointmentObserver*) : void
+    + unsubscribe(observer : IAppointmentObserver*) : void
+    + notify(event : AppointmentEvent) : void
+  }
+  AppointmentEvents o--> IAppointmentObserver
+
+  class NotificationService <<Observer>> {
+    + onAppointmentEvent(event : AppointmentEvent) : void
+    + sendNotification(channel, recipient, subject, message) : NotificationLog
+    + listLogs(recipient : string) : vector<NotificationLog>
+  }
+  IAppointmentObserver <|.. NotificationService
+  NotificationService --> NotificationFactory
+  NotificationService --> INotificationSender
+  NotificationService --> INotificationRepository
+
+  class AuditLogger <<Observer>> {
+    + onAppointmentEvent(event : AppointmentEvent) : void
+    + history() : vector<string>
+  }
+  IAppointmentObserver <|.. AuditLogger
+  AuditLogger --> Logger
+}
+
+package "Appointments" {
+  class Appointment {
+    + id : int
+    + patientId : int
+    + doctorId : int
+    + date : string
+    + startTime : string
+    + endTime : string
+    + status : string
+    + notes : string
+  }
+
+  interface IAppointmentRepository {
+    + findByDoctorAndDate(doctorId : int, date : string) : vector<Appointment>
+    + findFiltered(patientId, doctorId, date, status) : vector<Appointment>
+  }
+  IRepository <|-- IAppointmentRepository
+
+  class SqliteAppointmentRepository
+  IAppointmentRepository <|.. SqliteAppointmentRepository
+  SqliteAppointmentRepository --> Database
+
+  class AppointmentService {
+    + bookAppointment(input : Appointment) : Appointment
+    + rescheduleAppointment(id : int, date, startTime, endTime) : Appointment
+    + cancelAppointment(id : int, reason : string) : Appointment
+    + completeAppointment(id : int) : Appointment
+    + listAppointments(...) : vector<Appointment>
+  }
+  AppointmentService --> IAppointmentRepository
+  AppointmentService --> IPatientRepository
+  AppointmentService --> IDoctorRepository
+  AppointmentService --> IClock
+  AppointmentService --> AppointmentEvents
+}
+
+package "Billing, Payments & Strategy/Adapter" {
+  interface IDiscountStrategy <<Strategy>> {
+    + name() : string
+    + computeDiscount(subtotal : double, patient : Patient) : double
+  }
+  class NoneDiscountStrategy
+  class SeniorDiscountStrategy
+  class InsuranceDiscountStrategy
+  class LoyaltyDiscountStrategy
+  IDiscountStrategy <|.. NoneDiscountStrategy
+  IDiscountStrategy <|.. SeniorDiscountStrategy
+  IDiscountStrategy <|.. InsuranceDiscountStrategy
+  IDiscountStrategy <|.. LoyaltyDiscountStrategy
+
+  class ExternalPaymentProcessor <<Adaptee>> {
+    + chargeCard(amountCents : long, token : string) : GatewayReceipt
+  }
+
+  interface IPaymentGateway {
+    + charge(amount : double, method : string, token : string) : PaymentResult
+  }
+
+  class PaymentGatewayAdapter <<Adapter>> {
+    + charge(amount : double, method : string, token : string) : PaymentResult
+  }
+  IPaymentGateway <|.. PaymentGatewayAdapter
+  PaymentGatewayAdapter --> ExternalPaymentProcessor
+
+  class Invoice {
+    + id : int
+    + appointmentId : int
+    + patientId : int
+    + subtotal : double
+    + discountAmount : double
+    + totalAmount : double
+    + discountType : string
+    + status : string
+    + createdAt : string
+  }
+
+  class Payment {
+    + id : int
+    + invoiceId : int
+    + amount : double
+    + method : string
+    + transactionRef : string
+    + status : string
+    + paidAt : string
+  }
+
+  interface IBillingRepository {
+    + createInvoice(inv : Invoice) : Invoice
+    + findInvoiceById(id : int) : optional<Invoice>
+    + findAllInvoices(patientId, status) : vector<Invoice>
+    + updateInvoiceStatus(id : int, status : string) : bool
+    + createPayment(pay : Payment) : Payment
+    + findPaymentsByInvoice(invoiceId : int) : vector<Payment>
+  }
+
+  class SqliteBillingRepository
+  IBillingRepository <|.. SqliteBillingRepository
+
+  class BillingService {
+    + generateInvoice(appointmentId, discountType, extraCharges) : Invoice
+    + payInvoice(invoiceId, method, cardToken) : Payment
+    + listInvoices(patientId, status) : vector<Invoice>
+  }
+  BillingService --> IBillingRepository
+  BillingService --> IDiscountStrategy
+  BillingService --> IPaymentGateway
+  BillingService --> IClock
+}
+
+package "Reports, Facade & REST API" {
+  class ReportService {
+    + getRevenueReport(from, to) : RevenueReport
+    + getAppointmentReport(from, to) : AppointmentReport
+    + getSummaryReport() : ClinicSummaryReport
+  }
+  ReportService --> IBillingRepository
+  ReportService --> IAppointmentRepository
+  ReportService --> IPatientRepository
+  ReportService --> IDoctorRepository
+
+  class ClinicFacade <<Facade>> {
+    + registerUser(...)
+    + login(...)
+    + createPatient(...)
+    + createDoctor(...)
+    + bookAppointment(...)
+    + generateInvoice(...)
+    + payInvoice(...)
+    + sendNotification(...)
+    + getSummaryReport()
+  }
+  ClinicFacade --> AuthService
+  ClinicFacade --> PatientService
+  ClinicFacade --> DoctorService
+  ClinicFacade --> AppointmentService
+  ClinicFacade --> BillingService
+  ClinicFacade --> NotificationService
+  ClinicFacade --> ReportService
+
+  class RestServer {
+    + start(host : string, port : int) : void
+    + stop() : void
+  }
+  RestServer --> ClinicFacade
+}
+
+@enduml
