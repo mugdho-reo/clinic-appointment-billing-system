@@ -267,7 +267,10 @@ void RestServer::registerRoutes() {
   });
 
   server_->Get("/api/openapi.yaml", [this](const httplib::Request&, httplib::Response& res) {
-    const std::string spec = readFileText(openapi_path_);
+    std::string spec = readFileText(openapi_path_);
+    if (spec.empty()) {
+      spec = readFileText("../" + openapi_path_);
+    }
     if (spec.empty()) {
       sendError(res, 404, "openapi.yaml not found");
       return;
