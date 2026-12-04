@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html class="theme-green">
+
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <title>GCC Code Coverage Report</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <link rel="stylesheet" href="index.css"/>
+    <script src="index.js" charset="UTF-8"></script>
+  </head>
+
+  <body>
+    <div class="Layout-main">
+      <div class="Layout-main-centered-lg" style="max-width: 1280px;">
+        <div class="d-flex flex-justify-center">
+          <h1>
+            <a href="index.html" style="cursor: default; text-decoration: none">
+              GCC Code Coverage Report
+            </a>
+          </h1>
+        </div>
+        <hr class="block-separator"/>
+        <header>
+<div id="summary">
+  <div class="containter-xl clearfix">
+    <div class="col-sm-12 col-lg-9 float-left d-flex flex-column pl-3">
+      <div class="d-flex">
+        <div class="mr-2 color-fg-accent transy-2">
+          <svg aria-label="Directory" aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" data-view-component="true" class="octicon octicon-file-directory-fill hx_color-icon-directory">
+            <path d="M1.75 1A1.75 1.75 0 0 0 0 2.75v10.5C0 14.216.784 15 1.75 15h12.5A1.75 1.75 0 0 0 16 13.25v-8.5A1.75 1.75 0 0 0 14.25 3H7.5a.25.25 0 0 1-.2-.1l-.9-1.2C6.07 1.26 5.55 1 5 1H1.75Z"></path>
+          </svg>
+        </div>
+        <span>src/</span>
+      </div>
+      <div class="d-flex flex-wrap" style="margin-bottom: 2px;">
+        <div class="mr-2" style="min-width: 70px;">Coverage:</div>
+        <span class="IssueLabel coverage-low color-fg-on-emphasis mr-1">low: &ge; 0%</span>
+        <span class="IssueLabel coverage-medium color-fg-on-emphasis mr-1">medium: &ge; 75.0%</span>
+        <span class="IssueLabel coverage-high color-fg-on-emphasis mr-1">high: &ge; 90.0%</span>
+      </div>
+    </div>
+    <div class="col-sm-12 col-lg-3 float-left d-flex flex-column text-right flex-justify-end pr-3">
+      <div class="d-flex">
+        <div class="mr-2">Lines:</div>
+        <div class="mr-2" style="margin: auto;">1619 / 1795</div>
+        <div class="Label--minw"><span class="coverage-high IssueLabel color-fg-on-emphasis mr-1">90.2%</span></div>
+      </div>
+      <div class="d-flex">
+        <div class="mr-2">Branches:</div>
+        <div class="mr-2" style="margin: auto;">1949 / 4468</div>
+        <div class="Label--minw"><span class="coverage-low IssueLabel color-fg-on-emphasis mr-1">43.6%</span></div>
+      </div>
+      <div class="d-flex">
+        <div class="mr-2">Functions:</div>
+        <div class="mr-2" style="margin: auto;">280 / 287</div>
+        <div class="Label--minw"><span class="coverage-high IssueLabel color-fg-on-emphasis mr-1">97.6%</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+        </header>
+        <hr/>
+        <nav>
+<div class="m-3">
+  <a href="index.functions.html">List of functions</a>
+</div>
+
+        </nav>
+        <main>
+<div class="Box m-3 filelist">
+  <div class="Box-header py-2 d-flex sticky">
+    <div role="rowheader" class="color-fg-muted flex-auto min-width-0 d-flex col-md-2 gcovr-m-l-5 sortable sorted-ascending">File</div>
+    <div role="rowheader" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline gcovr-m-l-5 gcovr-h-100 sortable">Lines</div>
+    <div role="rowheader" class="color-fg-muted d-flex flex-justify-end flex-wrap col-1-5 gcovr-m-l-5 sortable">Branches</div>
+    <div role="rowheader" class="color-fg-muted d-flex flex-justify-end flex-wrap col-1-5 gcovr-m-l-5 sortable">Functions</div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex col-md-2 gcovr-m-l-5">
+      <span class="mr-2">
+        <svg aria-hidden="true" focusable="false" role="img" class="color-fg-muted" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" style="display: inline-block; user-select: none; vertical-align: text-bottom; overflow: visible;"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011Z"></path></svg>
+      </span>
+      <span class="css-truncate css-truncate-target d-block width-fit">
+        <a class="" title="src/api/RestServer.cpp" href="index.RestServer.cpp.e5b778a8f466b7e3c4905d20b1110ed1.html">api/RestServer.cpp</a>
+      </span>
+    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline gcovr-m-l-5 gcovr-h-100" data-sort="85.9">
+      <span class="text-small color-fg-muted mr-2">450 / 524</span>
+      <span class="meter Progress Progress--large d-inline-flex mr-2" style="width: 200px;">
+        <span class="Progress-item coverage-medium" style="width: 85.9%"></span>
+      </span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-medium">85.9%</span>
+      </div>
+    </div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-1-5 gcovr-m-l-5" data-sort="40.5">
+      <span class="text-small color-fg-muted mr-2">911 / 2248</span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-low">40.5%</span>
+      </div>
+    </div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-1-5 gcovr-m-l-5" data-sort="96.8">
+      <span class="text-small color-fg-muted mr-2">61 / 63</span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-high">96.8%</span>
+      </div >
+    </div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex col-md-2 gcovr-m-l-5">
+      <span class="mr-2">
+        <svg aria-hidden="true" focusable="false" role="img" class="color-fg-muted" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" style="display: inline-block; user-select: none; vertical-align: text-bottom; overflow: visible;"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011Z"></path></svg>
+      </span>
+      <span class="css-truncate css-truncate-target d-block width-fit">
+        <a class="" title="src/appointments/AppointmentService.cpp" href="index.AppointmentService.cpp.e9255c0e32e6fdc697ee13a9db7501fe.html">appointments/AppointmentService.cpp</a>
+      </span>
+    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline gcovr-m-l-5 gcovr-h-100" data-sort="88.2">
+      <span class="text-small color-fg-muted mr-2">90 / 102</span>
+      <span class="meter Progress Progress--large d-inline-flex mr-2" style="width: 200px;">
+        <span class="Progress-item coverage-medium" style="width: 88.2%"></span>
+      </span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-medium">88.2%</span>
+      </div>
+    </div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-1-5 gcovr-m-l-5" data-sort="41.2">
+      <span class="text-small color-fg-muted mr-2">99 / 240</span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-low">41.2%</span>
+      </div>
+    </div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-1-5 gcovr-m-l-5" data-sort="100.0">
+      <span class="text-small color-fg-muted mr-2">8 / 8</span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-high">100.0%</span>
+      </div >
+    </div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex col-md-2 gcovr-m-l-5">
+      <span class="mr-2">
+        <svg aria-hidden="true" focusable="false" role="img" class="color-fg-muted" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" style="display: inline-block; user-select: none; vertical-align: text-bottom; overflow: visible;"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011Z"></path></svg>
+      </span>
+      <span class="css-truncate css-truncate-target d-block width-fit">
+        <a class="" title="src/appointments/SqliteAppointmentRepository.cpp" href="index.SqliteAppointmentRepository.cpp.514c790f84de91af650dd583edf289ea.html">appointments/SqliteAppointmentRepository.cpp</a>
+      </span>
+    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline gcovr-m-l-5 gcovr-h-100" data-sort="94.6">
+      <span class="text-small color-fg-muted mr-2">70 / 74</span>
+      <span class="meter Progress Progress--large d-inline-flex mr-2" style="width: 200px;">
+        <span class="Progress-item coverage-high" style="width: 94.6%"></span>
+      </span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-high">94.6%</span>
+      </div>
+    </div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-1-5 gcovr-m-l-5" data-sort="44.6">
+      <span class="text-small color-fg-muted mr-2">74 / 166</span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-low">44.6%</span>
+      </div>
+    </div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-1-5 gcovr-m-l-5" data-sort="100.0">
+      <span class="text-small color-fg-muted mr-2">14 / 14</span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-high">100.0%</span>
+      </div >
+    </div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex col-md-2 gcovr-m-l-5">
+      <span class="mr-2">
+        <svg aria-hidden="true" focusable="false" role="img" class="color-fg-muted" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" style="display: inline-block; user-select: none; vertical-align: text-bottom; overflow: visible;"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011Z"></path></svg>
+      </span>
+      <span class="css-truncate css-truncate-target d-block width-fit">
+        <a class="" title="src/auth/AuthService.cpp" href="index.AuthService.cpp.b801bfe8e71cdb918d9ecc989d32ee6d.html">auth/AuthService.cpp</a>
+      </span>
+    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline gcovr-m-l-5 gcovr-h-100" data-sort="95.8">
+      <span class="text-small color-fg-muted mr-2">137 / 143</span>
+      <span class="meter Progress Progress--large d-inline-flex mr-2" style="width: 200px;">
+        <span class="Progress-item coverage-high" style="width: 95.8%"></span>
+      </span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-high">95.8%</span>
+      </div>
+    </div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-1-5 gcovr-m-l-5" data-sort="59.6">
+      <span class="text-small color-fg-muted mr-2">118 / 198</span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-low">59.6%</span>
+      </div>
+    </div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-1-5 gcovr-m-l-5" data-sort="100.0">
+      <span class="text-small color-fg-muted mr-2">13 / 13</span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-high">100.0%</span>
+      </div >
+    </div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex col-md-2 gcovr-m-l-5">
+      <span class="mr-2">
+        <svg aria-hidden="true" focusable="false" role="img" class="color-fg-muted" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" style="display: inline-block; user-select: none; vertical-align: text-bottom; overflow: visible;"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011Z"></path></svg>
+      </span>
+      <span class="css-truncate css-truncate-target d-block width-fit">
+        <a class="" title="src/auth/SqliteUserRepository.cpp" href="index.SqliteUserRepository.cpp.118c231c3d8c15a3940d82d71621ce9b.html">auth/SqliteUserRepository.cpp</a>
+      </span>
+    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline gcovr-m-l-5 gcovr-h-100" data-sort="96.2">
+      <span class="text-small color-fg-muted mr-2">50 / 52</span>
+      <span class="meter Progress Progress--large d-inline-flex mr-2" style="width: 200px;">
+        <span class="Progress-item coverage-high" style="width: 96.2%"></span>
+      </span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-high">96.2%</span>
+      </div>
+    </div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-1-5 gcovr-m-l-5" data-sort="42.3">
+      <span class="text-small color-fg-muted mr-2">55 / 130</span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-low">42.3%</span>
+      </div>
+    </div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-1-5 gcovr-m-l-5" data-sort="100.0">
+      <span class="text-small color-fg-muted mr-2">12 / 12</span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-high">100.0%</span>
+      </div >
+    </div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex col-md-2 gcovr-m-l-5">
+      <span class="mr-2">
+        <svg aria-hidden="true" focusable="false" role="img" class="color-fg-muted" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" style="display: inline-block; user-select: none; vertical-align: text-bottom; overflow: visible;"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011Z"></path></svg>
+      </span>
+      <span class="css-truncate css-truncate-target d-block width-fit">
+        <a class="" title="src/billing/BillingService.cpp" href="index.BillingService.cpp.04e33d0b1cb9a6ee55d83a32ac928bee.html">billing/BillingService.cpp</a>
+      </span>
+    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline gcovr-m-l-5 gcovr-h-100" data-sort="90.0">
+      <span class="text-small color-fg-muted mr-2">54 / 60</span>
+      <span class="meter Progress Progress--large d-inline-flex mr-2" style="width: 200px;">
+        <span class="Progress-item coverage-high" style="width: 90.0%"></span>
+      </span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-high">90.0%</span>
+      </div>
+    </div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-1-5 gcovr-m-l-5" data-sort="44.1">
+      <span class="text-small color-fg-muted mr-2">30 / 68</span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-low">44.1%</span>
+      </div>
+    </div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-1-5 gcovr-m-l-5" data-sort="100.0">
+      <span class="text-small color-fg-muted mr-2">6 / 6</span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-high">100.0%</span>
+      </div >
+    </div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex col-md-2 gcovr-m-l-5">
+      <span class="mr-2">
+        <svg aria-hidden="true" focusable="false" role="img" class="color-fg-muted" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" style="display: inline-block; user-select: none; vertical-align: text-bottom; overflow: visible;"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011Z"></path></svg>
+      </span>
+      <span class="css-truncate css-truncate-target d-block width-fit">
+        <a class="" title="src/billing/DiscountStrategy.cpp" href="index.DiscountStrategy.cpp.5be331c4daf7c16804378139efe19542.html">billing/DiscountStrategy.cpp</a>
+      </span>
+    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline gcovr-m-l-5 gcovr-h-100" data-sort="88.9">
+      <span class="text-small color-fg-muted mr-2">24 / 27</span>
+      <span class="meter Progress Progress--large d-inline-flex mr-2" style="width: 200px;">
+        <span class="Progress-item coverage-medium" style="width: 88.9%"></span>
+      </span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-medium">88.9%</span>
+      </div>
+    </div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-1-5 gcovr-m-l-5" data-sort="68.4">
+      <span class="text-small color-fg-muted mr-2">26 / 38</span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-low">68.4%</span>
+      </div>
+    </div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-1-5 gcovr-m-l-5" data-sort="100.0">
+      <span class="text-small color-fg-muted mr-2">6 / 6</span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-high">100.0%</span>
+      </div >
+    </div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex col-md-2 gcovr-m-l-5">
+      <span class="mr-2">
+        <svg aria-hidden="true" focusable="false" role="img" class="color-fg-muted" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" style="display: inline-block; user-select: none; vertical-align: text-bottom; overflow: visible;"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011Z"></path></svg>
+      </span>
+      <span class="css-truncate css-truncate-target d-block width-fit">
+        <a class="" title="src/billing/PaymentGatewayAdapter.cpp" href="index.PaymentGatewayAdapter.cpp.83669df436cdd73e67f84f0301b56711.html">billing/PaymentGatewayAdapter.cpp</a>
+      </span>
+    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline gcovr-m-l-5 gcovr-h-100" data-sort="90.9">
+      <span class="text-small color-fg-muted mr-2">20 / 22</span>
+      <span class="meter Progress Progress--large d-inline-flex mr-2" style="width: 200px;">
+        <span class="Progress-item coverage-high" style="width: 90.9%"></span>
+      </span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-high">90.9%</span>
+      </div>
+    </div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-1-5 gcovr-m-l-5" data-sort="44.8">
+      <span class="text-small color-fg-muted mr-2">26 / 58</span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-low">44.8%</span>
+      </div>
+    </div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-1-5 gcovr-m-l-5" data-sort="100.0">
+      <span class="text-small color-fg-muted mr-2">3 / 3</span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-high">100.0%</span>
+      </div >
+    </div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex col-md-2 gcovr-m-l-5">
+      <span class="mr-2">
+        <svg aria-hidden="true" focusable="false" role="img" class="color-fg-muted" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" style="display: inline-block; user-select: none; vertical-align: text-bottom; overflow: visible;"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011Z"></path></svg>
+      </span>
+      <span class="css-truncate css-truncate-target d-block width-fit">
+        <a class="" title="src/billing/SqliteBillingRepository.cpp" href="index.SqliteBillingRepository.cpp.fbfa0b1facf33587e31fa44c8fd83ced.html">billing/SqliteBillingRepository.cpp</a>
+      </span>
+    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline gcovr-m-l-5 gcovr-h-100" data-sort="92.3">
+      <span class="text-small color-fg-muted mr-2">72 / 78</span>
+      <span class="meter Progress Progress--large d-inline-flex mr-2" style="width: 200px;">
+        <span class="Progress-item coverage-high" style="width: 92.3%"></span>
+      </span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-high">92.3%</span>
+      </div>
+    </div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-1-5 gcovr-m-l-5" data-sort="41.6">
+      <span class="text-small color-fg-muted mr-2">69 / 166</span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-low">41.6%</span>
+      </div>
+    </div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-1-5 gcovr-m-l-5" data-sort="100.0">
+      <span class="text-small color-fg-muted mr-2">13 / 13</span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-high">100.0%</span>
+      </div >
+    </div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex col-md-2 gcovr-m-l-5">
+      <span class="mr-2">
+        <svg aria-hidden="true" focusable="false" role="img" class="color-fg-muted" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" style="display: inline-block; user-select: none; vertical-align: text-bottom; overflow: visible;"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011Z"></path></svg>
+      </span>
+      <span class="css-truncate css-truncate-target d-block width-fit">
+        <a class="" title="src/core/Config.cpp" href="index.Config.cpp.461928dbf0b7b4c50bab629bfe990c75.html">core/Config.cpp</a>
+      </span>
+    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline gcovr-m-l-5 gcovr-h-100" data-sort="90.6">
+      <span class="text-small color-fg-muted mr-2">29 / 32</span>
+      <span class="meter Progress Progress--large d-inline-flex mr-2" style="width: 200px;">
+        <span class="Progress-item coverage-high" style="width: 90.6%"></span>
+      </span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-high">90.6%</span>
+      </div>
+    </div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-1-5 gcovr-m-l-5" data-sort="55.6">
+      <span class="text-small color-fg-muted mr-2">20 / 36</span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-low">55.6%</span>
+      </div>
+    </div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-1-5 gcovr-m-l-5" data-sort="100.0">
+      <span class="text-small color-fg-muted mr-2">6 / 6</span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-high">100.0%</span>
+      </div >
+    </div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex col-md-2 gcovr-m-l-5">
+      <span class="mr-2">
+        <svg aria-hidden="true" focusable="false" role="img" class="color-fg-muted" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" style="display: inline-block; user-select: none; vertical-align: text-bottom; overflow: visible;"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011Z"></path></svg>
+      </span>
+      <span class="css-truncate css-truncate-target d-block width-fit">
+        <a class="" title="src/core/Database.cpp" href="index.Database.cpp.4d0fd6c2d6f4f0a37aeb6c366403eef6.html">core/Database.cpp</a>
+      </span>
+    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline gcovr-m-l-5 gcovr-h-100" data-sort="84.1">
+      <span class="text-small color-fg-muted mr-2">53 / 63</span>
+      <span class="meter Progress Progress--large d-inline-flex mr-2" style="width: 200px;">
+        <span class="Progress-item coverage-medium" style="width: 84.1%"></span>
+      </span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-medium">84.1%</span>
+      </div>
+    </div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-1-5 gcovr-m-l-5" data-sort="28.4">
+      <span class="text-small color-fg-muted mr-2">29 / 102</span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-low">28.4%</span>
+      </div>
+    </div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-1-5 gcovr-m-l-5" data-sort="100.0">
+      <span class="text-small color-fg-muted mr-2">11 / 11</span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-high">100.0%</span>
+      </div >
+    </div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex col-md-2 gcovr-m-l-5">
+      <span class="mr-2">
+        <svg aria-hidden="true" focusable="false" role="img" class="color-fg-muted" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" style="display: inline-block; user-select: none; vertical-align: text-bottom; overflow: visible;"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011Z"></path></svg>
+      </span>
+      <span class="css-truncate css-truncate-target d-block width-fit">
+        <a class="" title="src/core/Logger.cpp" href="index.Logger.cpp.9a92528b95b7a531a302fcdf9dbf5b2f.html">core/Logger.cpp</a>
+      </span>
+    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline gcovr-m-l-5 gcovr-h-100" data-sort="79.2">
+      <span class="text-small color-fg-muted mr-2">38 / 48</span>
+      <span class="meter Progress Progress--large d-inline-flex mr-2" style="width: 200px;">
+        <span class="Progress-item coverage-medium" style="width: 79.2%"></span>
+      </span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-medium">79.2%</span>
+      </div>
+    </div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-1-5 gcovr-m-l-5" data-sort="57.1">
+      <span class="text-small color-fg-muted mr-2">20 / 35</span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-low">57.1%</span>
+      </div>
+    </div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-1-5 gcovr-m-l-5" data-sort="81.8">
+      <span class="text-small color-fg-muted mr-2">9 / 11</span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-medium">81.8%</span>
+      </div >
+    </div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex col-md-2 gcovr-m-l-5">
+      <span class="mr-2">
+        <svg aria-hidden="true" focusable="false" role="img" class="color-fg-muted" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" style="display: inline-block; user-select: none; vertical-align: text-bottom; overflow: visible;"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011Z"></path></svg>
+      </span>
+      <span class="css-truncate css-truncate-target d-block width-fit">
+        <a class="" title="src/core/SystemClock.cpp" href="index.SystemClock.cpp.d052ec4be68158723aaabbd927439f3a.html">core/SystemClock.cpp</a>
+      </span>
+    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline gcovr-m-l-5 gcovr-h-100" data-sort="92.3">
+      <span class="text-small color-fg-muted mr-2">24 / 26</span>
+      <span class="meter Progress Progress--large d-inline-flex mr-2" style="width: 200px;">
+        <span class="Progress-item coverage-high" style="width: 92.3%"></span>
+      </span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-high">92.3%</span>
+      </div>
+    </div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-1-5 gcovr-m-l-5" data-sort="44.4">
+      <span class="text-small color-fg-muted mr-2">16 / 36</span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-low">44.4%</span>
+      </div>
+    </div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-1-5 gcovr-m-l-5" data-sort="100.0">
+      <span class="text-small color-fg-muted mr-2">4 / 4</span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-high">100.0%</span>
+      </div >
+    </div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex col-md-2 gcovr-m-l-5">
+      <span class="mr-2">
+        <svg aria-hidden="true" focusable="false" role="img" class="color-fg-muted" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" style="display: inline-block; user-select: none; vertical-align: text-bottom; overflow: visible;"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011Z"></path></svg>
+      </span>
+      <span class="css-truncate css-truncate-target d-block width-fit">
+        <a class="" title="src/doctors/DoctorService.cpp" href="index.DoctorService.cpp.f22462132f1302a4eae6ec2033661bcb.html">doctors/DoctorService.cpp</a>
+      </span>
+    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline gcovr-m-l-5 gcovr-h-100" data-sort="85.3">
+      <span class="text-small color-fg-muted mr-2">58 / 68</span>
+      <span class="meter Progress Progress--large d-inline-flex mr-2" style="width: 200px;">
+        <span class="Progress-item coverage-medium" style="width: 85.3%"></span>
+      </span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-medium">85.3%</span>
+      </div>
+    </div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-1-5 gcovr-m-l-5" data-sort="49.0">
+      <span class="text-small color-fg-muted mr-2">50 / 102</span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-low">49.0%</span>
+      </div>
+    </div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-1-5 gcovr-m-l-5" data-sort="90.9">
+      <span class="text-small color-fg-muted mr-2">10 / 11</span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-high">90.9%</span>
+      </div >
+    </div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex col-md-2 gcovr-m-l-5">
+      <span class="mr-2">
+        <svg aria-hidden="true" focusable="false" role="img" class="color-fg-muted" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" style="display: inline-block; user-select: none; vertical-align: text-bottom; overflow: visible;"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011Z"></path></svg>
+      </span>
+      <span class="css-truncate css-truncate-target d-block width-fit">
+        <a class="" title="src/doctors/SqliteDoctorRepository.cpp" href="index.SqliteDoctorRepository.cpp.0fe921476c25799a310315f5eda85334.html">doctors/SqliteDoctorRepository.cpp</a>
+      </span>
+    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline gcovr-m-l-5 gcovr-h-100" data-sort="96.2">
+      <span class="text-small color-fg-muted mr-2">77 / 80</span>
+      <span class="meter Progress Progress--large d-inline-flex mr-2" style="width: 200px;">
+        <span class="Progress-item coverage-high" style="width: 96.2%"></span>
+      </span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-high">96.2%</span>
+      </div>
+    </div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-1-5 gcovr-m-l-5" data-sort="41.7">
+      <span class="text-small color-fg-muted mr-2">80 / 192</span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-low">41.7%</span>
+      </div>
+    </div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-1-5 gcovr-m-l-5" data-sort="100.0">
+      <span class="text-small color-fg-muted mr-2">17 / 17</span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-high">100.0%</span>
+      </div >
+    </div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex col-md-2 gcovr-m-l-5">
+      <span class="mr-2">
+        <svg aria-hidden="true" focusable="false" role="img" class="color-fg-muted" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" style="display: inline-block; user-select: none; vertical-align: text-bottom; overflow: visible;"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011Z"></path></svg>
+      </span>
+      <span class="css-truncate css-truncate-target d-block width-fit">
+        <a class="" title="src/facade/ClinicFacade.cpp" href="index.ClinicFacade.cpp.0bab97cfa367fe8d6e36aa702570e5ec.html">facade/ClinicFacade.cpp</a>
+      </span>
+    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline gcovr-m-l-5 gcovr-h-100" data-sort="97.7">
+      <span class="text-small color-fg-muted mr-2">85 / 87</span>
+      <span class="meter Progress Progress--large d-inline-flex mr-2" style="width: 200px;">
+        <span class="Progress-item coverage-high" style="width: 97.7%"></span>
+      </span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-high">97.7%</span>
+      </div>
+    </div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-1-5 gcovr-m-l-5" data-sort="50.0">
+      <span class="text-small color-fg-muted mr-2">16 / 32</span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-low">50.0%</span>
+      </div>
+    </div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-1-5 gcovr-m-l-5" data-sort="97.1">
+      <span class="text-small color-fg-muted mr-2">34 / 35</span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-high">97.1%</span>
+      </div >
+    </div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex col-md-2 gcovr-m-l-5">
+      <span class="mr-2">
+        <svg aria-hidden="true" focusable="false" role="img" class="color-fg-muted" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" style="display: inline-block; user-select: none; vertical-align: text-bottom; overflow: visible;"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011Z"></path></svg>
+      </span>
+      <span class="css-truncate css-truncate-target d-block width-fit">
+        <a class="" title="src/notifications/AppointmentEvents.cpp" href="index.AppointmentEvents.cpp.a3cd4cb0d808c6cef2e87fb8ef19a04a.html">notifications/AppointmentEvents.cpp</a>
+      </span>
+    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline gcovr-m-l-5 gcovr-h-100" data-sort="91.3">
+      <span class="text-small color-fg-muted mr-2">21 / 23</span>
+      <span class="meter Progress Progress--large d-inline-flex mr-2" style="width: 200px;">
+        <span class="Progress-item coverage-high" style="width: 91.3%"></span>
+      </span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-high">91.3%</span>
+      </div>
+    </div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-1-5 gcovr-m-l-5" data-sort="55.2">
+      <span class="text-small color-fg-muted mr-2">16 / 29</span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-low">55.2%</span>
+      </div>
+    </div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-1-5 gcovr-m-l-5" data-sort="100.0">
+      <span class="text-small color-fg-muted mr-2">4 / 4</span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-high">100.0%</span>
+      </div >
+    </div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex col-md-2 gcovr-m-l-5">
+      <span class="mr-2">
+        <svg aria-hidden="true" focusable="false" role="img" class="color-fg-muted" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" style="display: inline-block; user-select: none; vertical-align: text-bottom; overflow: visible;"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011Z"></path></svg>
+      </span>
+      <span class="css-truncate css-truncate-target d-block width-fit">
+        <a class="" title="src/notifications/AuditLogger.cpp" href="index.AuditLogger.cpp.967f2a2e9ea43ef5204fc4431ca752e4.html">notifications/AuditLogger.cpp</a>
+      </span>
+    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline gcovr-m-l-5 gcovr-h-100" data-sort="78.6">
+      <span class="text-small color-fg-muted mr-2">11 / 14</span>
+      <span class="meter Progress Progress--large d-inline-flex mr-2" style="width: 200px;">
+        <span class="Progress-item coverage-medium" style="width: 78.6%"></span>
+      </span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-medium">78.6%</span>
+      </div>
+    </div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-1-5 gcovr-m-l-5" data-sort="50.0">
+      <span class="text-small color-fg-muted mr-2">16 / 32</span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-low">50.0%</span>
+      </div>
+    </div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-1-5 gcovr-m-l-5" data-sort="66.7">
+      <span class="text-small color-fg-muted mr-2">2 / 3</span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-low">66.7%</span>
+      </div >
+    </div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex col-md-2 gcovr-m-l-5">
+      <span class="mr-2">
+        <svg aria-hidden="true" focusable="false" role="img" class="color-fg-muted" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" style="display: inline-block; user-select: none; vertical-align: text-bottom; overflow: visible;"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011Z"></path></svg>
+      </span>
+      <span class="css-truncate css-truncate-target d-block width-fit">
+        <a class="" title="src/notifications/NotificationFactory.cpp" href="index.NotificationFactory.cpp.a695ec824be8660a128ddcb6961f9017.html">notifications/NotificationFactory.cpp</a>
+      </span>
+    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline gcovr-m-l-5 gcovr-h-100" data-sort="91.3">
+      <span class="text-small color-fg-muted mr-2">21 / 23</span>
+      <span class="meter Progress Progress--large d-inline-flex mr-2" style="width: 200px;">
+        <span class="Progress-item coverage-high" style="width: 91.3%"></span>
+      </span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-high">91.3%</span>
+      </div>
+    </div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-1-5 gcovr-m-l-5" data-sort="55.8">
+      <span class="text-small color-fg-muted mr-2">29 / 52</span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-low">55.8%</span>
+      </div>
+    </div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-1-5 gcovr-m-l-5" data-sort="100.0">
+      <span class="text-small color-fg-muted mr-2">4 / 4</span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-high">100.0%</span>
+      </div >
+    </div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex col-md-2 gcovr-m-l-5">
+      <span class="mr-2">
+        <svg aria-hidden="true" focusable="false" role="img" class="color-fg-muted" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" style="display: inline-block; user-select: none; vertical-align: text-bottom; overflow: visible;"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011Z"></path></svg>
+      </span>
+      <span class="css-truncate css-truncate-target d-block width-fit">
+        <a class="" title="src/notifications/NotificationService.cpp" href="index.NotificationService.cpp.40835cb01f8fc31a7315c14e21a387c9.html">notifications/NotificationService.cpp</a>
+      </span>
+    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline gcovr-m-l-5 gcovr-h-100" data-sort="94.3">
+      <span class="text-small color-fg-muted mr-2">33 / 35</span>
+      <span class="meter Progress Progress--large d-inline-flex mr-2" style="width: 200px;">
+        <span class="Progress-item coverage-high" style="width: 94.3%"></span>
+      </span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-high">94.3%</span>
+      </div>
+    </div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-1-5 gcovr-m-l-5" data-sort="53.7">
+      <span class="text-small color-fg-muted mr-2">44 / 82</span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-low">53.7%</span>
+      </div>
+    </div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-1-5 gcovr-m-l-5" data-sort="100.0">
+      <span class="text-small color-fg-muted mr-2">5 / 5</span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-high">100.0%</span>
+      </div >
+    </div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex col-md-2 gcovr-m-l-5">
+      <span class="mr-2">
+        <svg aria-hidden="true" focusable="false" role="img" class="color-fg-muted" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" style="display: inline-block; user-select: none; vertical-align: text-bottom; overflow: visible;"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011Z"></path></svg>
+      </span>
+      <span class="css-truncate css-truncate-target d-block width-fit">
+        <a class="" title="src/notifications/SqliteNotificationRepository.cpp" href="index.SqliteNotificationRepository.cpp.fc0ced0c611b4047fc161efb330d63d6.html">notifications/SqliteNotificationRepository.cpp</a>
+      </span>
+    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline gcovr-m-l-5 gcovr-h-100" data-sort="96.2">
+      <span class="text-small color-fg-muted mr-2">51 / 53</span>
+      <span class="meter Progress Progress--large d-inline-flex mr-2" style="width: 200px;">
+        <span class="Progress-item coverage-high" style="width: 96.2%"></span>
+      </span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-high">96.2%</span>
+      </div>
+    </div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-1-5 gcovr-m-l-5" data-sort="42.5">
+      <span class="text-small color-fg-muted mr-2">57 / 134</span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-low">42.5%</span>
+      </div>
+    </div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-1-5 gcovr-m-l-5" data-sort="100.0">
+      <span class="text-small color-fg-muted mr-2">12 / 12</span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-high">100.0%</span>
+      </div >
+    </div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex col-md-2 gcovr-m-l-5">
+      <span class="mr-2">
+        <svg aria-hidden="true" focusable="false" role="img" class="color-fg-muted" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" style="display: inline-block; user-select: none; vertical-align: text-bottom; overflow: visible;"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011Z"></path></svg>
+      </span>
+      <span class="css-truncate css-truncate-target d-block width-fit">
+        <a class="" title="src/patients/PatientService.cpp" href="index.PatientService.cpp.a75e1de76627b064ec08194b8a0e2470.html">patients/PatientService.cpp</a>
+      </span>
+    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline gcovr-m-l-5 gcovr-h-100" data-sort="93.0">
+      <span class="text-small color-fg-muted mr-2">53 / 57</span>
+      <span class="meter Progress Progress--large d-inline-flex mr-2" style="width: 200px;">
+        <span class="Progress-item coverage-high" style="width: 93.0%"></span>
+      </span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-high">93.0%</span>
+      </div>
+    </div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-1-5 gcovr-m-l-5" data-sort="62.5">
+      <span class="text-small color-fg-muted mr-2">50 / 80</span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-low">62.5%</span>
+      </div>
+    </div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-1-5 gcovr-m-l-5" data-sort="100.0">
+      <span class="text-small color-fg-muted mr-2">9 / 9</span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-high">100.0%</span>
+      </div >
+    </div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex col-md-2 gcovr-m-l-5">
+      <span class="mr-2">
+        <svg aria-hidden="true" focusable="false" role="img" class="color-fg-muted" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" style="display: inline-block; user-select: none; vertical-align: text-bottom; overflow: visible;"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011Z"></path></svg>
+      </span>
+      <span class="css-truncate css-truncate-target d-block width-fit">
+        <a class="" title="src/patients/SqlitePatientRepository.cpp" href="index.SqlitePatientRepository.cpp.12307455d8edf24374d31b387bfe491c.html">patients/SqlitePatientRepository.cpp</a>
+      </span>
+    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline gcovr-m-l-5 gcovr-h-100" data-sort="96.4">
+      <span class="text-small color-fg-muted mr-2">53 / 55</span>
+      <span class="meter Progress Progress--large d-inline-flex mr-2" style="width: 200px;">
+        <span class="Progress-item coverage-high" style="width: 96.4%"></span>
+      </span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-high">96.4%</span>
+      </div>
+    </div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-1-5 gcovr-m-l-5" data-sort="42.9">
+      <span class="text-small color-fg-muted mr-2">60 / 140</span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-low">42.9%</span>
+      </div>
+    </div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-1-5 gcovr-m-l-5" data-sort="100.0">
+      <span class="text-small color-fg-muted mr-2">12 / 12</span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-high">100.0%</span>
+      </div >
+    </div>
+  </div>
+  <div class="Box-row Box-row--focus-gray py-2 d-flex">
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex col-md-2 gcovr-m-l-5">
+      <span class="mr-2">
+        <svg aria-hidden="true" focusable="false" role="img" class="color-fg-muted" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" style="display: inline-block; user-select: none; vertical-align: text-bottom; overflow: visible;"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011Z"></path></svg>
+      </span>
+      <span class="css-truncate css-truncate-target d-block width-fit">
+        <a class="" title="src/reports/ReportService.cpp" href="index.ReportService.cpp.1cf3a1451b99e4f46aab8d2bfaab500d.html">reports/ReportService.cpp</a>
+      </span>
+    </div>
+    <div role="gridcell" class="color-fg-muted flex-auto min-width-0 d-flex flex-justify-end flex-wrap flex-items-baseline gcovr-m-l-5 gcovr-h-100" data-sort="91.8">
+      <span class="text-small color-fg-muted mr-2">45 / 49</span>
+      <span class="meter Progress Progress--large d-inline-flex mr-2" style="width: 200px;">
+        <span class="Progress-item coverage-high" style="width: 91.8%"></span>
+      </span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-high">91.8%</span>
+      </div>
+    </div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-1-5 gcovr-m-l-5" data-sort="52.8">
+      <span class="text-small color-fg-muted mr-2">38 / 72</span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-low">52.8%</span>
+      </div>
+    </div>
+    <div role="gridcell" class="color-fg-muted d-flex flex-justify-end flex-wrap col-1-5 gcovr-m-l-5" data-sort="100.0">
+      <span class="text-small color-fg-muted mr-2">5 / 5</span>
+      <div class="Label--minw">
+        <span class="Label mr-1 Label--coverage-high">100.0%</span>
+      </div >
+    </div>
+  </div>
+</div>
+
+        </main>
+        <hr class="block-separator"/>
+        <footer class="text-center">
+          Created using <a href="http://gcovr.com/en/8.9">GCOVR (Version 8.9)</a>
+          at 2026-12-04 06:39:35+00:00
+        </footer>
+      </div>
+    </div>
+  </body>
+
+</html>
